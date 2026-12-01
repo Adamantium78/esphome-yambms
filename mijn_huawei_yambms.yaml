@@ -1,0 +1,57 @@
+substitutions:
+  name: "yambms-huawei"
+  friendly_name: "YamBMS Huawei 4x150Ah"
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+
+wifi:
+  ssid: Online.nl_32E1
+  password: DN73UYMFG7
+  ap:
+    ssid: "YamBMS-Fallback"
+
+# Ingebouwde webpagina om alles in je browser te bekijken (zonder Home Assistant)
+web_server:
+  port: 80
+
+logger:
+  level: INFO
+
+ota:
+  - platform: esphome
+
+packages:
+  # 1. Jouw specifieke Waveshare ESP32-S3-RS485-CAN bordje
+  board: !include packages/board/board_ESP32-S3_WS-RS485-CAN.yaml
+  
+  # 2. YamBMS kern & Pylontech CAN-protocol (500 kbps voor Anenji)
+  yambms: !include packages/yambms/yambms.yaml
+  canbus: !include packages/yambms/yambms_canbus.yaml
+
+  # 3. De 4 Huawei ESM-48150A1 accu's via RS485 (Modbus adres 1 t/m 4)
+  bms1: !include
+    file: packages/bms/bms_modbus_HUAWEI_ESM.yaml
+    vars:
+      bms_id: '1'
+      bms_name: 'Huawei ESM 1'
+      bms_address: '1'
+  bms2: !include
+    file: packages/bms/bms_modbus_HUAWEI_ESM.yaml
+    vars:
+      bms_id: '2'
+      bms_name: 'Huawei ESM 2'
+      bms_address: '2'
+  bms3: !include
+    file: packages/bms/bms_modbus_HUAWEI_ESM.yaml
+    vars:
+      bms_id: '3'
+      bms_name: 'Huawei ESM 3'
+      bms_address: '3'
+  bms4: !include
+    file: packages/bms/bms_modbus_HUAWEI_ESM.yaml
+    vars:
+      bms_id: '4'
+      bms_name: 'Huawei ESM 4'
+      bms_address: '4'
